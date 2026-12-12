@@ -1,0 +1,10 @@
+# Data handling and charts
+pandas
+openpyxl
+matplotlib
+# Time-series models: ETS and SARIMA
+statsmodels
+# Tree ensembles
+lightgbm
+xgboost
+catboost

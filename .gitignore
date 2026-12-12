@@ -1,0 +1,14 @@
+# Data: the raw JSA Excel files and the generated CSVs are not versioned (download them, see README)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.spyproject/
