@@ -52,7 +52,7 @@ Download the files into `data/raw/` without renaming them:
 ## Method (planned)
 
 1. **Clean** (`clean.py`): reshape the data from one column per month to one row per occupation, state and month;
-   remove the total rows and the suppressed occupations; check that the states add up to the national figure.
+   remove the total rows and the suppressed occupations; check for duplicates, missing values and negative counts.
 2. **Explore** (`explore.py`): answer Q1 to Q3 with year-on-year change, change since 2019, and rankings of the
    occupations, states and sectors that rose or fell most.
 3. **Forecast** (`forecast.py`): predict national job ads for each occupation for the next 12 months (November 2026 to

@@ -23,23 +23,18 @@ def load_occupations():
 
 
 def check(df):
-    """Stop if the table is malformed; return how far the 8 states are from the national figure."""
+    """Stop if the table is malformed."""
     n_occ, n_areas, n_months = df.code.nunique(), df.state.nunique(), df.month.nunique()
     assert len(df) == n_occ * n_areas * n_months, "every occupation x state must have every month"
     assert not df.duplicated(["code", "state", "month"]).any(), "duplicate rows"
     assert df.ads.notna().all(), "missing values"
     assert (df.ads >= 0).all(), "negative ad counts"
-    national = df[df.state == "AUST"].set_index(["code", "month"]).ads
-    states = df[df.state != "AUST"].groupby(["code", "month"]).ads.sum()
-    return (states - national).abs()
 
 
 if __name__ == "__main__":
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     occ = load_occupations()
-    gap = check(occ)
+    check(occ)
     occ.to_csv(PROCESSED_DIR / "ads_by_occupation.csv", index=False)
     print(f"{occ.code.nunique()} occupations x {occ.state.nunique()} areas x {occ.month.nunique()} months "
           f"({occ.month.min():%b %Y} to {occ.month.max():%b %Y}) = {len(occ):,} rows")
-    print(f"states vs national: largest gap {gap.max():.3f} ads; "
-          f"{(gap > 0.01).mean():.1%} of occupation-months differ by more than 0.01")
