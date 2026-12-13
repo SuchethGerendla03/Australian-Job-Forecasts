@@ -7,6 +7,10 @@ __pycache__/
 .venv/
 venv/
 
+# R (history and workspace files created when R or RStudio is opened in this folder)
+.Rhistory
+.RData
+
 # OS / editor
 .DS_Store
 .idea/
