@@ -1,0 +1,5 @@
+family,CV mean h3-12 with,CV mean h3-12 without,folds better without,decision
+group_market,15.58,15.89,4 of 9,keep
+momentum,15.58,15.68,4 of 9,keep
+rolling,15.58,15.35,6 of 9,drop
+seasonal,15.58,15.88,4 of 9,keep

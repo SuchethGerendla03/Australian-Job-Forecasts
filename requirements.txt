@@ -1,0 +1,11 @@
+# Data handling and charts
+pandas==3.0.3
+openpyxl==3.1.5
+matplotlib==3.11.0
+# Time-series models: ETS and SARIMA (joblib runs the per-occupation fits in parallel)
+statsmodels==0.14.6
+joblib==1.5.3
+# Tree ensembles
+lightgbm==4.7.0
+xgboost==3.4.0
+catboost==1.2.10
